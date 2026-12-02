@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { CounselingApplicationModal } from './components/CounselingApplicationModal';
 import { FaqAccordion } from './components/FaqAccordion';
 import { HeroMedia } from './components/HeroMedia';
@@ -13,6 +13,35 @@ import {
 export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
+
+  useEffect(() => {
+    const origin = window.location.origin;
+    const currentUrl = `${origin}${window.location.pathname}`;
+    const ogImageUrl = `${origin}/src/assets/images/og_haeon_counseling_1796194166918.jpg`;
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', currentUrl);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute('content', currentUrl);
+    }
+
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    if (ogImage) {
+      ogImage.setAttribute('content', ogImageUrl);
+    }
+
+    const twitterImage = document.querySelector('meta[name="twitter:image"]');
+    if (twitterImage) {
+      twitterImage.setAttribute('content', ogImageUrl);
+    }
+  }, []);
 
   const handleUnavailableKakao = useCallback(() => {
     setToastMessage(STUDIO_CONFIG.kakaoUnavailableNotice);
