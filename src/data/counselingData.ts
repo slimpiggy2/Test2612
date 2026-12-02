@@ -26,6 +26,9 @@ export const STUDIO_CONFIG = {
   kakaoTalkUrl: '',
   kakaoUnavailableNotice:
     '해온상담실 카카오톡 예약 링크가 연결될 예정입니다. (연습용 예시 페이지)',
+  // [선택 입력: 로그인 없이 구글 시트에 자동 저장할 Google Apps Script 웹 앱 URL]
+  googleSheetWebhookUrl:
+    'https://script.google.com/macros/s/AKfycbx8iJc6IUyHDLNA3yPdbRMHDy1-i3znxuuKJ4d86BoT3fZySb11Y5Jf73Mg3gvHOSp0/exec',
   // [입력 필요: 운영 시간]
   hours: '평일 10:00 - 20:00 / 토요일 10:00 - 15:00',
   // [입력 필요: 위치]

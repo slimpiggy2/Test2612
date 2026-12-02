@@ -1,9 +1,12 @@
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, FileSpreadsheet, Loader2, X } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
+import { saveApplicationRecord } from '../lib/applicationSheetStore';
 
 interface CounselingApplicationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onRecordSaved?: () => void;
+  onOpenRecords?: () => void;
 }
 
 interface FormValues {
@@ -27,16 +30,19 @@ const INITIAL_VALUES: FormValues = {
 export function CounselingApplicationModal({
   isOpen,
   onClose,
+  onRecordSaved,
+  onOpenRecords,
 }: CounselingApplicationModalProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !isSubmitting) {
         onClose();
       }
     };
@@ -49,9 +55,10 @@ export function CounselingApplicationModal({
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, isSubmitting, onClose]);
 
   const handleClose = () => {
+    if (isSubmitting) return;
     setValues(INITIAL_VALUES);
     setErrors({});
     setIsSubmitted(false);
@@ -78,7 +85,7 @@ export function CounselingApplicationModal({
     return nextErrors;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate(values);
     if (Object.keys(validationErrors).length > 0) {
@@ -86,7 +93,19 @@ export function CounselingApplicationModal({
       return;
     }
     setErrors({});
-    setIsSubmitted(true);
+
+    setIsSubmitting(true);
+    try {
+      await saveApplicationRecord({
+        name: values.name,
+        phone: values.phone,
+        content: values.content,
+      });
+      onRecordSaved?.();
+      setIsSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -103,7 +122,6 @@ export function CounselingApplicationModal({
         className="w-full max-w-[520px] max-h-[90vh] overflow-y-auto bg-[#FAF8F5] rounded-t-3xl sm:rounded-2xl border border-[#E6DFD5] shadow-xl p-5 sm:p-6 text-left"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* 모바일 드래그 핸들 */}
         <div
           className="w-10 h-1 bg-[#D8D0C5] rounded-full mx-auto mb-4 sm:hidden"
           aria-hidden="true"
@@ -118,14 +136,15 @@ export function CounselingApplicationModal({
               상담 신청서
             </h2>
             <p className="mt-0.5 text-[13px] text-[#5C635E]">
-              편안한 마음으로 기본 내용을 작성해 주세요.
+              편안한 마음으로 이름, 전화번호, 내용을 작성해 주세요.
             </p>
           </div>
           <button
             type="button"
             onClick={handleClose}
+            disabled={isSubmitting}
             aria-label="상담 신청서 닫기"
-            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-xl text-[#5C635E] hover:text-[#2D312E] hover:bg-[#F3EFEA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] cursor-pointer"
+            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-xl text-[#5C635E] hover:text-[#2D312E] hover:bg-[#F3EFEA] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] cursor-pointer disabled:opacity-50"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -136,11 +155,11 @@ export function CounselingApplicationModal({
             <div className="w-12 h-12 rounded-full bg-[#5F7A61]/12 text-[#5F7A61] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h3 className="mt-4 text-[17px] font-semibold text-[#2D312E]">
-              상담 신청서 작성이 완료되었습니다
+            <h3 className="mt-4 text-[18px] font-semibold text-[#2D312E]">
+              상담문의접수완료
             </h3>
             <p className="mt-1.5 text-[14px] leading-relaxed text-[#5C635E]">
-              작성하신 내용을 확인해 주세요. (연습용 예시 화면으로 실제 저장이나 전송은 이루어지지 않습니다.)
+              입력하신 내용이 상담 신청서 양식에 정상적으로 기록되었습니다.
             </p>
 
             <dl className="mt-5 bg-white rounded-2xl border border-[#EAE4DB] p-4 text-left space-y-2.5 text-[14px]">
@@ -170,13 +189,31 @@ export function CounselingApplicationModal({
               </div>
             </dl>
 
-            <button
-              type="button"
-              onClick={handleClose}
-              className="mt-5 w-full min-h-[50px] px-6 py-3 rounded-2xl bg-[#5F7A61] hover:bg-[#4A614C] active:scale-[0.99] text-white font-medium text-[15px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] cursor-pointer"
-            >
-              확인
-            </button>
+            <div className="mt-5 flex flex-col gap-2.5">
+              {onOpenRecords && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleClose();
+                    onOpenRecords();
+                  }}
+                  className="w-full min-h-[46px] px-5 py-2.5 rounded-2xl bg-white border border-[#DED7CC] hover:bg-[#F3EFEA] text-[#2D312E] text-[14px] font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <FileSpreadsheet
+                    className="w-4 h-4 text-[#5F7A61]"
+                    aria-hidden="true"
+                  />
+                  <span>기록된 상담 신청서 양식 보기</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleClose}
+                className="w-full min-h-[50px] px-6 py-3 rounded-2xl bg-[#5F7A61] hover:bg-[#4A614C] active:scale-[0.99] text-white font-medium text-[15px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] cursor-pointer"
+              >
+                확인
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
@@ -286,9 +323,17 @@ export function CounselingApplicationModal({
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full min-h-[52px] px-6 py-3 rounded-2xl bg-[#5F7A61] hover:bg-[#4A614C] active:scale-[0.99] text-white font-medium text-[15px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full min-h-[52px] px-6 py-3 rounded-2xl bg-[#5F7A61] hover:bg-[#4A614C] active:scale-[0.99] text-white font-medium text-[15px] flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] cursor-pointer disabled:opacity-60"
               >
-                상담 신청서 작성 완료
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>접수 중...</span>
+                  </>
+                ) : (
+                  <span>상담 신청서 작성 완료</span>
+                )}
               </button>
             </div>
           </form>

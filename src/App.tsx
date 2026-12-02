@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ApplicationRecordsModal } from './components/ApplicationRecordsModal';
 import { CounselingApplicationModal } from './components/CounselingApplicationModal';
 import { FaqAccordion } from './components/FaqAccordion';
 import { HeroMedia } from './components/HeroMedia';
@@ -9,10 +10,22 @@ import {
   FAQ_ITEMS,
   STUDIO_CONFIG,
 } from './data/counselingData';
+import {
+  CounselingApplicationRecord,
+  getApplicationRecords,
+} from './lib/applicationSheetStore';
 
 export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
+  const [isRecordsOpen, setIsRecordsOpen] = useState(false);
+  const [records, setRecords] = useState<CounselingApplicationRecord[]>(() =>
+    getApplicationRecords(),
+  );
+
+  const refreshRecords = useCallback(() => {
+    setRecords(getApplicationRecords());
+  }, []);
 
   useEffect(() => {
     const origin = window.location.origin;
@@ -194,15 +207,36 @@ export default function App() {
             </div>
           </dl>
 
-          <p className="mt-6 pt-4 border-t border-[#ECE7DF] text-[12.5px] text-[#7A807B]">
-            {STUDIO_CONFIG.footerNotice}
-          </p>
+          <div className="mt-6 pt-4 border-t border-[#ECE7DF] flex items-center justify-between gap-4 text-[12.5px] text-[#7A807B]">
+            <span>{STUDIO_CONFIG.footerNotice}</span>
+            <button
+              type="button"
+              onClick={() => {
+                refreshRecords();
+                setIsRecordsOpen(true);
+              }}
+              className="text-[#5C635E] hover:text-[#2D312E] underline underline-offset-2 cursor-pointer"
+            >
+              신청서 양식 기록 ({records.length})
+            </button>
+          </div>
         </footer>
       </main>
 
       <CounselingApplicationModal
         isOpen={isApplicationOpen}
         onClose={handleCloseApplication}
+        onRecordSaved={refreshRecords}
+        onOpenRecords={() => {
+          refreshRecords();
+          setIsRecordsOpen(true);
+        }}
+      />
+      <ApplicationRecordsModal
+        isOpen={isRecordsOpen}
+        records={records}
+        onClose={() => setIsRecordsOpen(false)}
+        onRecordsChange={refreshRecords}
       />
       <ToastNotice message={toastMessage} onClose={handleCloseToast} />
     </div>
