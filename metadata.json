@@ -1,0 +1,6 @@
+{
+  "name": "해온상담실 - 상담 프로그램 및 예약 안내",
+  "description": "해온상담실의 상담 프로그램과 비용, 자주 묻는 질문(FAQ)을 한눈에 안내하고 카카오톡 예약 링크로 연결해 주는 모바일 중심 단일 페이지 웹앱입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
