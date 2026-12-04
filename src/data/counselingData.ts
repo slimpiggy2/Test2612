@@ -18,7 +18,10 @@ export const STUDIO_CONFIG = {
   // 실제 이미지 파일 경로(예: '/images/studio.jpg')를 입력하면 플레이스홀더 대신 사진이 표시됩니다.
   heroImageUrl: '/assets/aistudio/thumb_d_f910e0a8.jpg',
   heroImageAlt: '따스한 햇살이 비치는 푸른 들판과 나무 풍경',
+  heroBeforeImageUrl: '/src/assets/images/hero_landscape_sketch_1796352914713.jpg',
+  heroBeforeImageAlt: '따스한 햇살이 비치는 푸른 들판과 나무 풍경 연필 스케치',
   heroPlaceholderText: '해온상담실 사진 영역 (이미지 교체 가능)',
+  bgmUrl: '/assets/aistudio/___________2_ab982d70.mp3',
   heroHeadline:
     '마음이 쉬어가는 조용한 대화의 시간,\n나에게 맞는 상담을 한눈에 확인해 보세요.',
   // [입력 필요: 실제 카카오톡 링크 URL]
@@ -26,9 +29,6 @@ export const STUDIO_CONFIG = {
   kakaoTalkUrl: '',
   kakaoUnavailableNotice:
     '해온상담실 카카오톡 예약 링크가 연결될 예정입니다. (연습용 예시 페이지)',
-  // [선택 입력: 로그인 없이 구글 시트에 자동 저장할 Google Apps Script 웹 앱 URL]
-  googleSheetWebhookUrl:
-    'https://script.google.com/macros/s/AKfycbx8iJc6IUyHDLNA3yPdbRMHDy1-i3znxuuKJ4d86BoT3fZySb11Y5Jf73Mg3gvHOSp0/exec',
   // [입력 필요: 운영 시간]
   hours: '평일 10:00 - 20:00 / 토요일 10:00 - 15:00',
   // [입력 필요: 위치]

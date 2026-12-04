@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ApplicationRecordsModal } from './components/ApplicationRecordsModal';
-import { CounselingApplicationModal } from './components/CounselingApplicationModal';
+import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { FaqAccordion } from './components/FaqAccordion';
 import { HeroMedia } from './components/HeroMedia';
 import { KakaoCtaButton } from './components/KakaoCtaButton';
@@ -10,22 +9,9 @@ import {
   FAQ_ITEMS,
   STUDIO_CONFIG,
 } from './data/counselingData';
-import {
-  CounselingApplicationRecord,
-  getApplicationRecords,
-} from './lib/applicationSheetStore';
 
 export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [isApplicationOpen, setIsApplicationOpen] = useState(false);
-  const [isRecordsOpen, setIsRecordsOpen] = useState(false);
-  const [records, setRecords] = useState<CounselingApplicationRecord[]>(() =>
-    getApplicationRecords(),
-  );
-
-  const refreshRecords = useCallback(() => {
-    setRecords(getApplicationRecords());
-  }, []);
 
   useEffect(() => {
     const origin = window.location.origin;
@@ -58,14 +44,6 @@ export default function App() {
 
   const handleUnavailableKakao = useCallback(() => {
     setToastMessage(STUDIO_CONFIG.kakaoUnavailableNotice);
-  }, []);
-
-  const handleOpenApplication = useCallback(() => {
-    setIsApplicationOpen(true);
-  }, []);
-
-  const handleCloseApplication = useCallback(() => {
-    setIsApplicationOpen(false);
   }, []);
 
   const handleCloseToast = useCallback(() => {
@@ -109,6 +87,7 @@ export default function App() {
         {/* 히어로 영역 */}
         <section aria-label="해온상담실 소개">
           <HeroMedia />
+          <AudioPlayerBar />
 
           <h1 className="mt-6 font-serif-editorial text-[21px] sm:text-[25px] leading-[1.52] tracking-[-0.015em] text-[#2D312E] font-normal whitespace-pre-line [text-wrap:balance]">
             {STUDIO_CONFIG.heroHeadline}
@@ -183,7 +162,7 @@ export default function App() {
               궁금한 점이 있으시다면 카카오톡으로 편하게 문의해 주세요.
             </p>
             <div className="mt-4">
-              <KakaoCtaButton onClick={handleOpenApplication} />
+              <KakaoCtaButton onUnavailableClick={handleUnavailableKakao} />
             </div>
           </div>
         </section>
@@ -207,37 +186,12 @@ export default function App() {
             </div>
           </dl>
 
-          <div className="mt-6 pt-4 border-t border-[#ECE7DF] flex items-center justify-between gap-4 text-[12.5px] text-[#7A807B]">
-            <span>{STUDIO_CONFIG.footerNotice}</span>
-            <button
-              type="button"
-              onClick={() => {
-                refreshRecords();
-                setIsRecordsOpen(true);
-              }}
-              className="text-[#5C635E] hover:text-[#2D312E] underline underline-offset-2 cursor-pointer"
-            >
-              신청서 양식 기록 ({records.length})
-            </button>
-          </div>
+          <p className="mt-6 pt-4 border-t border-[#ECE7DF] text-[12.5px] text-[#7A807B]">
+            {STUDIO_CONFIG.footerNotice}
+          </p>
         </footer>
       </main>
 
-      <CounselingApplicationModal
-        isOpen={isApplicationOpen}
-        onClose={handleCloseApplication}
-        onRecordSaved={refreshRecords}
-        onOpenRecords={() => {
-          refreshRecords();
-          setIsRecordsOpen(true);
-        }}
-      />
-      <ApplicationRecordsModal
-        isOpen={isRecordsOpen}
-        records={records}
-        onClose={() => setIsRecordsOpen(false)}
-        onRecordsChange={refreshRecords}
-      />
       <ToastNotice message={toastMessage} onClose={handleCloseToast} />
     </div>
   );
