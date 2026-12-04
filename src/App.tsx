@@ -3,6 +3,7 @@ import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { FaqAccordion } from './components/FaqAccordion';
 import { HeroMedia } from './components/HeroMedia';
 import { KakaoCtaButton } from './components/KakaoCtaButton';
+import { ProgramFlipCard } from './components/ProgramFlipCard';
 import { ToastNotice } from './components/ToastNotice';
 import { TypingHeadline } from './components/TypingHeadline';
 import {
@@ -109,28 +110,9 @@ export default function App() {
             상담 프로그램 안내
           </h2>
 
-          <div className="mt-4 flex flex-col gap-3.5">
+          <div className="mt-4 flex flex-col gap-4">
             {COUNSELING_PROGRAMS.map((program) => (
-              <article
-                key={program.id}
-                className="bg-white rounded-2xl border border-[#EAE4DB] p-5"
-              >
-                <h3 className="text-[16.5px] font-semibold text-[#2D312E] leading-snug">
-                  {program.title}
-                </h3>
-                <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[#5C635E]">
-                  {program.description}
-                </p>
-
-                <div className="mt-4 pt-3.5 border-t border-[#F0ECE4] flex items-center justify-between gap-4 text-[14px]">
-                  <span className="text-[#5C635E] tabular-nums">
-                    {program.duration}
-                  </span>
-                  <span className="font-semibold text-[#2D312E] tabular-nums">
-                    {program.price}
-                  </span>
-                </div>
-              </article>
+              <ProgramFlipCard key={program.id} program={program} />
             ))}
           </div>
         </section>

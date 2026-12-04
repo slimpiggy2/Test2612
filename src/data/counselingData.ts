@@ -4,6 +4,10 @@ export interface CounselingProgram {
   description: string;
   duration: string;
   price: string;
+  sketchImageUrl: string;
+  sketchImageAlt: string;
+  watercolorImageUrl: string;
+  watercolorImageAlt: string;
 }
 
 export interface FaqItem {
@@ -45,6 +49,12 @@ export const COUNSELING_PROGRAMS: CounselingProgram[] = [
     description: '나만의 고민과 감정을 안전하게 탐색하는 1:1 대화',
     duration: '50분',
     price: '80,000원',
+    sketchImageUrl: '/src/assets/images/program_individual_sketch_1796354989176.jpg',
+    sketchImageAlt: '개인 심리상담을 상징하는 포근한 1인 안락의자와 작은 테이블 연필 스케치',
+    watercolorImageUrl:
+      '/src/assets/images/program_individual_watercolor_1796355010773.jpg',
+    watercolorImageAlt:
+      '개인 심리상담을 상징하는 포근한 1인 안락의자와 작은 테이블 수채화',
   },
   {
     id: 'couple',
@@ -52,6 +62,11 @@ export const COUNSELING_PROGRAMS: CounselingProgram[] = [
     description: '서로의 마음을 이해하고 건강한 소통 방법을 찾는 시간',
     duration: '80분',
     price: '120,000원',
+    sketchImageUrl: '/src/assets/images/program_couple_sketch_1796354989293.jpg',
+    sketchImageAlt: '커플·부부 상담을 상징하는 마주 놓인 두 안락의자와 찻잔 연필 스케치',
+    watercolorImageUrl:
+      '/src/assets/images/program_couple_watercolor_1796355010696.jpg',
+    watercolorImageAlt: '커플·부부 상담을 상징하는 마주 놓인 두 안락의자와 찻잔 수채화',
   },
   {
     id: 'first-visit',
@@ -59,6 +74,14 @@ export const COUNSELING_PROGRAMS: CounselingProgram[] = [
     description: '상담이 처음인 분을 위한 가벼운 초기 탐색 상담',
     duration: '40분',
     price: '50,000원',
+    sketchImageUrl:
+      '/src/assets/images/program_first_visit_sketch_1796354990193.jpg',
+    sketchImageAlt:
+      '첫 방문 마음 점검을 상징하는 따뜻한 찻주전자와 카모마일 꽃, 노트 연필 스케치',
+    watercolorImageUrl:
+      '/src/assets/images/program_first_visit_watercolor_1796355010960.jpg',
+    watercolorImageAlt:
+      '첫 방문 마음 점검을 상징하는 따뜻한 찻주전자와 카모마일 꽃, 노트 수채화',
   },
 ];
 
