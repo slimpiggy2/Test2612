@@ -26,7 +26,8 @@ export const STUDIO_CONFIG = {
     '마음이 쉬어가는 조용한 대화의 시간,\n나에게 맞는 상담을 한눈에 확인해 보세요.',
   // [입력 필요: 실제 카카오톡 링크 URL]
   // 실제 오픈채팅 또는 카카오톡 채널 URL(예: 'https://pf.kakao.com/...')을 입력하면 새 창으로 열립니다.
-  kakaoTalkUrl: '',
+  kakaoTalkUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSeoNZjXg791ZlJTlT2gXl5PlSlqn3D6oUDalSZoenNO-Djpbw/viewform?usp=publish-editor',
   kakaoUnavailableNotice:
     '해온상담실 카카오톡 예약 링크가 연결될 예정입니다. (연습용 예시 페이지)',
   // [입력 필요: 운영 시간]

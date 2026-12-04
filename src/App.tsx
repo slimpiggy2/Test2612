@@ -4,6 +4,7 @@ import { FaqAccordion } from './components/FaqAccordion';
 import { HeroMedia } from './components/HeroMedia';
 import { KakaoCtaButton } from './components/KakaoCtaButton';
 import { ToastNotice } from './components/ToastNotice';
+import { TypingHeadline } from './components/TypingHeadline';
 import {
   COUNSELING_PROGRAMS,
   FAQ_ITEMS,
@@ -50,13 +51,6 @@ export default function App() {
     setToastMessage(null);
   }, []);
 
-  const handleHeaderInquiryClick = () => {
-    const reservationSection = document.getElementById('reservation-cta');
-    if (reservationSection) {
-      reservationSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#2D312E] flex flex-col">
       {/* 상단 헤더 */}
@@ -69,13 +63,14 @@ export default function App() {
             {STUDIO_CONFIG.name}
           </a>
 
-          <button
-            type="button"
-            onClick={handleHeaderInquiryClick}
-            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#5F7A61] hover:bg-[#4A614C] active:scale-[0.98] text-white text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] cursor-pointer"
+          <a
+            href={STUDIO_CONFIG.kakaoTalkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#5F7A61] hover:bg-[#4A614C] active:scale-[0.98] text-white text-[13px] font-medium whitespace-nowrap shrink-0 inline-flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F7A61] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] cursor-pointer"
           >
-            카톡 문의
-          </button>
+            상담문의
+          </a>
         </div>
       </header>
 
@@ -89,11 +84,14 @@ export default function App() {
           <HeroMedia />
           <AudioPlayerBar />
 
-          <h1 className="mt-6 font-serif-editorial text-[21px] sm:text-[25px] leading-[1.52] tracking-[-0.015em] text-[#2D312E] font-normal whitespace-pre-line [text-wrap:balance]">
-            {STUDIO_CONFIG.heroHeadline}
-          </h1>
+          <TypingHeadline
+            text={STUDIO_CONFIG.heroHeadline}
+            typingIntervalMs={200}
+            pauseDurationMs={2000}
+            className="mt-12 text-center font-serif-editorial text-[21px] sm:text-[25px] leading-[1.52] tracking-[-0.015em] text-[#2D312E] font-normal whitespace-pre-line"
+          />
 
-          <div className="mt-6">
+          <div className="mt-12">
             <KakaoCtaButton onUnavailableClick={handleUnavailableKakao} />
           </div>
         </section>

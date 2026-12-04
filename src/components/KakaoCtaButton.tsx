@@ -8,7 +8,7 @@ interface KakaoCtaButtonProps {
 
 export function KakaoCtaButton({
   onUnavailableClick,
-  label = '카카오톡으로 상담 예약 문의하기',
+  label = '상담에 관해 문의하기',
 }: KakaoCtaButtonProps) {
   const trimmedUrl = STUDIO_CONFIG.kakaoTalkUrl.trim();
   const isValidExternalUrl =
