@@ -37,7 +37,9 @@ export const STUDIO_CONFIG = {
   // [입력 필요: 운영 시간]
   hours: '평일 10:00 - 20:00 / 토요일 10:00 - 15:00',
   // [입력 필요: 위치]
-  location: '서울시 OO구 OO로 123, 3층',
+  location: '경기도 의왕시 계원대학로 66 (내손동, 계원예술대학교 평생교육원)',
+  naverMapUrl:
+    'https://map.naver.com/p/search/%EA%B3%84%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90%20%ED%8F%89%EC%83%9D%EA%B5%90%EC%9C%A1%EC%9B%90?c=15.00,0,0,0,dh',
   footerNotice: '연습용 예시 페이지',
 } as const;
 

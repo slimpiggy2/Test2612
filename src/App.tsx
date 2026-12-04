@@ -3,6 +3,7 @@ import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { FaqAccordion } from './components/FaqAccordion';
 import { HeroMedia } from './components/HeroMedia';
 import { KakaoCtaButton } from './components/KakaoCtaButton';
+import { LocationMap } from './components/LocationMap';
 import { ProgramFlipCard } from './components/ProgramFlipCard';
 import { ToastNotice } from './components/ToastNotice';
 import { TypingHeadline } from './components/TypingHeadline';
@@ -165,6 +166,8 @@ export default function App() {
               <dd className="text-[#5C635E]">{STUDIO_CONFIG.location}</dd>
             </div>
           </dl>
+
+          <LocationMap />
 
           <p className="mt-6 pt-4 border-t border-[#ECE7DF] text-[12.5px] text-[#7A807B]">
             {STUDIO_CONFIG.footerNotice}
